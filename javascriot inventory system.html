@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Simple Inventory</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f4f4f4;
+        }
+        
+        .controls {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Inventory System</h2>
+
+    <div class="controls">
+        <input type="text" id="itemName" placeholder="Item Name">
+        <input type="number" id="itemQty" placeholder="Quantity">
+        <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="inventoryList"></tbody>
+    </table>
+
+    <script>
+        let inventory = [];
+
+        function addItem() {
+            const nameInput = document.getElementById('itemName');
+            const qtyInput = document.getElementById('itemQty');
+
+            const name = nameInput.value.trim();
+            const qty = parseInt(qtyInput.value);
+
+            if (name && !isNaN(qty)) {
+                inventory.push({
+                    name: name,
+                    qty: qty
+                });
+
+                nameInput.value = '';
+                qtyInput.value = '';
+
+                renderInventory();
+            } else {
+                alert("Please enter a valid name and quantity.");
+            }
+        }
+
+        function deleteItem(index) {
+            inventory.splice(index, 1);
+            renderInventory();
+        }
+
+        function renderInventory() {
+            const list = document.getElementById('inventoryList');
+            list.innerHTML = '';
+
+            inventory.forEach((item, index) => {
+                const row = `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${item.qty}</td>
+                        <td><button onclick="deleteItem(${index})">Remove</button></td>
+                    </tr>
+                `;
+                list.innerHTML += row;
+            });
+        }
+    </script>
+
+</body>
+
+</html>
